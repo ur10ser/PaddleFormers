@@ -179,6 +179,21 @@ def get_console_scripts() -> list[str]:
     return console_scripts
 
 
+def test():
+    """Run a lightweight self-check of the local build environment.
+
+    Prints the resolved package version and the detected git commit id so a
+    contributor can quickly confirm their checkout before installing anything.
+    Intentionally side-effect free and safe to call repeatedly.
+
+    Returns:
+        bool: ``True`` when both version and commit id look sane.
+    """
+    print("PaddleFormers version:", __version__)
+    print("Git commit id:", commit)
+    return __version__ != "" and commit != "unknown"
+
+
 if commit != "unknown":
     write_version_py(filename="paddleformers/version/__init__.py")
 
